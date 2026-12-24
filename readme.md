@@ -60,6 +60,29 @@ Overleafを使う場合はさらに、GitHubと併用するオプションがあ
 もしローカルの問題が起きた場合は、ビルドスクリプトである`.latexmkrc`ファイルが手がかりになるでしょう。  
 いちいち手順5を実行するのが面倒であれば、保存時に自動コンパイルも可能です。調べてみてね
 
+### TeX Liveをインストールせず、Dockerでビルドする 🐳
+Dockerがあれば、TeX Liveのインストール(手順1)は不要です。Dockerを起動した状態で、手順5の代わりに以下を実行します
+``` sh
+# Windows (PowerShell)
+.\build.cmd
+# Mac / Linux / WSL
+./build.sh
+```
+- PDFは`build/main_thesis.pdf`にできます。中間ファイルも`build/`に入ります
+- 初回だけTeX Liveのイメージ(約2.9GB)をダウンロードするので時間がかかります。2回目以降は使い回します
+- 日本語のフォントやパッケージは最初から入っています
+- Windowsでは、先に[Docker Desktop](https://www.docker.com/products/docker-desktop/)をインストールしてください
+
+梗概や学会の原稿も同じイメージでビルドできます。原稿のフォルダに`build.cmd`(Mac / Linux / WSLでは`build.sh`)と`.latexmkrc`をコピーして、ファイル名を指定してください
+``` sh
+# Windows (PowerShell)
+.\build.cmd paper.tex
+# Mac / Linux / WSL
+./build.sh paper.tex
+```
+- `.latexmkrc`はpLaTeX用です。upLaTeXやLuaLaTeXを使う原稿では、学会の指定に合わせて書き換えてください
+- 学会が配布している`.cls`や`.sty`は、原稿と同じフォルダに置けば使えます
+
 ## FAQ 🤔
 ### 何かおかしい点がある
 Slackで先輩に連絡しましょう。もしこのリポジトリの管理者がいるのなら、きっとPR歓迎でしょう。
