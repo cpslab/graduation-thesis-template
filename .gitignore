@@ -1,3 +1,6 @@
+# Build output (build.sh / build.cmd)
+build/
+
 # LaTeX auxiliary files
 *.aux
 *.bbl
